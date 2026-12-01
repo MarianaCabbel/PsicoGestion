@@ -106,6 +106,11 @@ async function enviarPorBrevo(options, label) {
     }),
   });
 
+  if (!isTest) {
+    const raw = await response.clone().text();
+    console.log(`[correo] Brevo HTTP ${response.status}: ${raw.slice(0, 1000)}`);
+  }
+
   let payload = null;
   try {
     payload = await response.json();
